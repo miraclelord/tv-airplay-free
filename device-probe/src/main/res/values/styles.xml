@@ -1,0 +1,14 @@
+<resources>
+    <style name="ProbeTheme" parent="android:style/Theme.Holo.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:colorBackground">@color/background</item>
+        <item name="android:textColor">@color/foreground</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+    <color name="background">#101923</color>
+    <color name="foreground">#F3F6FA</color>
+    <color name="muted">#BCCCDD</color>
+    <color name="panel">#203347</color>
+    <color name="focus">#8DD9FF</color>
+</resources>

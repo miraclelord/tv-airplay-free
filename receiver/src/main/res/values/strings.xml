@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    strings.xml — English (base locale)
+
+    ALL user-visible strings MUST be defined here (i18n RULE: never hardcode strings in Kotlin/XML).
+    To add a new language, create res/values-XX/strings.xml with the same keys.
+    Keys that are identical across all languages can be omitted in the locale-specific file.
+-->
+<resources>
+
+    <!-- ── App-wide ────────────────────────────────────────────── -->
+    <string name="app_name">TV AirPlay Free</string>
+
+    <!-- ── Navigation ──────────────────────────────────────────── -->
+    <string name="nav_home">接收器</string>
+    <string name="nav_settings">设置</string>
+
+    <!-- ── HomeFragment ────────────────────────────────────────── -->
+    <string name="home_title">随时连接你的大屏</string>
+    <!-- %1$s = device name shown in sender pickers -->
+    <string name="home_device_visible_as">%1$s</string>
+
+    <!-- ── Protocol names ──────────────────────────────────────── -->
+    <string name="protocol_airplay">AirPlay</string>
+    <string name="protocol_miracast">Miracast</string>
+    <string name="protocol_cast">Cast</string>
+
+    <!-- ── Protocol states (shown in status cards) ─────────────── -->
+    <string name="protocol_state_disabled">已停止</string>
+    <string name="protocol_state_advertising">等待连接</string>
+    <string name="protocol_state_connected">已连接</string>
+    <string name="protocol_state_error">连接异常</string>
+
+    <!-- ── Protocol card detail lines ──────────────────────────── -->
+    <string name="protocol_detail_disabled">Enable in Settings</string>
+    <string name="protocol_detail_waiting">已准备好，等待设备连接</string>
+    <!-- %1$s = sender display name -->
+    <string name="protocol_detail_connected">发送端已连接</string>
+    <string name="protocol_detail_error">Check Ethernet / Wi-Fi</string>
+
+    <!-- ── Service states (header badge) ───────────────────────── -->
+    <string name="service_state_running">服务运行中</string>
+    <string name="service_state_stopped">服务已停止</string>
+    <string name="service_state_restarting">正在重新启动…</string>
+    <string name="service_state_error">服务异常</string>
+
+    <!-- ── Section headers ─────────────────────────────────────── -->
+    <string name="section_protocols">Protocols</string>
+    <string name="section_controls">Service Control</string>
+
+    <!-- ── Control buttons ─────────────────────────────────────── -->
+    <string name="action_start">启动接收</string>
+    <string name="action_stop">停止接收</string>
+    <string name="action_restart">重新启动</string>
+
+    <!-- ── Notification ────────────────────────────────────────── -->
+    <string name="notification_channel_name">iMirror Service</string>
+    <string name="notification_channel_description">Persistent notification for the AirPlay/Miracast/Cast receiver service</string>
+    <string name="notification_status_running">Receiver active — advertising on network</string>
+    <string name="notification_status_stopped">Receiver stopped</string>
+    <!-- %1$s = sender device name -->
+    <string name="notification_status_streaming">Streaming from %1$s</string>
+
+    <!-- ── Settings section headers ────────────────────────────── -->
+    <string name="settings_section_display">设备</string>
+    <string name="settings_section_protocols">接收服务</string>
+    <string name="settings_section_airplay">镜像与连接</string>
+    <string name="settings_section_service">启动行为</string>
+    <string name="settings_section_developer">诊断</string>
+    <string name="settings_section_about">关于</string>
+
+    <!-- ── Settings row labels ─────────────────────────────────── -->
+    <string name="setting_display_name">接收器名称</string>
+    <string name="setting_display_name_system_default">使用系统设备名</string>
+    <string name="setting_display_name_dialog_hint">留空将使用系统设备名</string>
+    <string name="setting_display_name_reset">恢复系统名称</string>
+    <!-- %1$s = the actual mDNS-registered name (may differ from entered name on collision) -->
+    <string name="setting_display_name_collision_note">Registered as: %1$s</string>
+    <string name="setting_airplay_enabled">AirPlay 接收服务</string>
+    <string name="setting_airplay_subtitle">接收 Mac、iPhone 和 iPad 的连接</string>
+    <string name="setting_miracast_enabled">Miracast Receiver</string>
+    <string name="setting_miracast_subtitle">Accept connections from Windows and Android</string>
+    <string name="setting_cast_enabled">Google Cast Receiver</string>
+    <string name="setting_cast_subtitle">Accept connections from Chrome and Android</string>
+    <string name="setting_mirror_audio">镜像声音</string>
+    <string name="setting_mirror_audio_subtitle">投屏时播放发送端的声音</string>
+    <string name="setting_pin_auth">连接时需要配对码</string>
+    <string name="setting_pin_auth_subtitle">发送端输入电视上显示的四位配对码</string>
+    <string name="setting_start_on_boot">开机启动接收服务</string>
+    <string name="setting_debug_overlay">显示调试信息</string>
+    <string name="setting_debug_overlay_subtitle">投屏时可在控制面板即时开关</string>
+    <string name="setting_force_high_res">Higher resolution (1440p)</string>
+    <string name="setting_force_high_res_subtitle">Sharper mirroring; uses more CPU. Off = 1080p</string>
+    <string name="setting_version">版本</string>
+    <string name="setting_reset_defaults">恢复默认设置</string>
+
+    <!-- ── Waiting screen (legacy, used by WaitingScreen view) ─── -->
+    <string name="waiting_title">Ready for AirPlay</string>
+    <string name="waiting_subtitle">Open AirPlay on your Mac and select this device</string>
+    <string name="waiting_device_label">This device:</string>
+    <string name="streaming_hint">按确认键打开控制面板</string>
+
+    <!-- ── Now playing (audio-only screen) ─────────────────────── -->
+    <string name="now_playing_audio">Playing audio</string>
+    <string name="now_playing_from">Audio from %1$s</string>
+
+    <!-- ── Pairing PIN (access control) ─────────────────────────── -->
+    <string name="pairing_pin_title">AirPlay pairing code</string>
+    <string name="pairing_pin_hint">Enter this code on your device to connect</string>
+
+    <!-- ── Error messages ──────────────────────────────────────── -->
+    <string name="error_network_unavailable">No LAN connection. Check Ethernet or Wi-Fi.</string>
+    <string name="error_mdns_failed">Failed to advertise on the network.</string>
+    <string name="error_wifi_p2p_unavailable">Miracast is not supported on this device.</string>
+    <string name="error_cast_unavailable">Google Cast requires Google Play Services (not available on this device).</string>
+
+    <!-- ── Accessibility ───────────────────────────────────────── -->
+    <string name="content_desc_airplay_icon">AirPlay protocol icon</string>
+    <string name="content_desc_miracast_icon">Miracast protocol icon</string>
+    <string name="content_desc_cast_icon">Google Cast protocol icon</string>
+    <string name="content_desc_status_dot">Status indicator</string>
+
+</resources>

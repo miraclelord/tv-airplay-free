@@ -1,0 +1,26 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'org.tvairplayfree.deviceprobe'
+    compileSdk 35
+    buildToolsVersion '35.0.0'
+    defaultConfig {
+        applicationId 'org.tvairplayfree.deviceprobe'
+        minSdk 19
+        targetSdk 28
+        versionCode 1
+        versionName '0.1.0'
+    }
+    signingConfigs { debug { enableV1Signing true; enableV2Signing true } }
+    buildTypes { debug { signingConfig signingConfigs.debug } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_7; targetCompatibility JavaVersion.VERSION_1_7 }
+    androidResources { noCompress += 'mp4' }
+    lint {
+        abortOnError true
+        checkDependencies true
+        // The sideload target is intentional. NewApi and InlinedApi stay enabled.
+        disable 'OldTargetApi', 'ExpiredTargetSdkVersion'
+    }
+}
+
+dependencies { testImplementation 'junit:junit:4.13.2' }

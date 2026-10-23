@@ -1,0 +1,74 @@
+// Derived from iMirror 9b52ce6d8bedb80ee557a5114d3cdbee4ab84f00, GPL-3.0.
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'dev.imirror.receiver' // Retain JNI symbol names and upstream source attribution.
+    compileSdk 35
+    buildToolsVersion '35.0.0'
+    ndkVersion '23.2.8568313'
+    defaultConfig {
+        applicationId 'org.tvairplayfree.receiver'
+        minSdk 29
+        targetSdk 29
+        versionCode 300
+        versionName '0.3.0-living-room'
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+        ndk { abiFilters((project.findProperty('receiverAbi') ?: 'armeabi-v7a').toString()) }
+        externalNativeBuild { cmake { arguments '-DANDROID_ARM_NEON=FALSE' } }
+    }
+    externalNativeBuild {
+        cmake { path file('src/main/cpp/CMakeLists.txt'); version '3.22.1' }
+    }
+    signingConfigs { debug { enableV1Signing true; enableV2Signing true } }
+    buildTypes {
+        debug { signingConfig signingConfigs.debug }
+        release { minifyEnabled false }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    kotlinOptions { jvmTarget = '17' }
+    buildFeatures { buildConfig true }
+    androidResources { noCompress += ['m4a', 'packets'] }
+    packaging {
+        resources {
+            excludes += ['META-INF/versions/9/OSGI-INF/**']
+            pickFirsts += ['META-INF/LICENSE.md', 'META-INF/NOTICE.md']
+        }
+    }
+    testOptions { unitTests { includeAndroidResources = true; returnDefaultValues = true } }
+    lint {
+        abortOnError true
+        checkDependencies true
+        disable 'OldTargetApi', 'ExpiredTargetSdkVersion', 'MissingTranslation'
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.core:core-ktx:1.13.1'
+    implementation 'androidx.leanback:leanback:1.2.0'
+    implementation 'androidx.datastore:datastore-preferences:1.1.1'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1'
+    implementation 'com.jakewharton.timber:timber:5.0.1'
+    implementation 'org.bouncycastle:bcprov-jdk18on:1.78.1'
+    implementation 'com.googlecode.plist:dd-plist:1.28'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'io.mockk:mockk:1.13.10'
+    testImplementation 'org.jetbrains.kotlinx:kotlinx-coroutines-test:1.8.1'
+    testImplementation 'org.robolectric:robolectric:4.14.1'
+    androidTestImplementation 'androidx.test:runner:1.6.2'
+}
+
+tasks.register('exportRuntimeManifest') {
+    doLast {
+        def artifacts = configurations.debugRuntimeClasspath.resolvedConfiguration.resolvedArtifacts.collect {
+            [component: it.moduleVersion.id.toString(), artifact: it.name, file: it.file.absolutePath]
+        }.sort { it.component }
+        def output = rootProject.file('reports/receiver/runtime-artifacts.json')
+        output.parentFile.mkdirs()
+        output.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(artifacts))
+    }
+}

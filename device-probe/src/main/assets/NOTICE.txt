@@ -1,0 +1,36 @@
+# Copyright and third-party notices
+
+New application and verification source: Copyright (c) 2026 TV AirPlay Free contributors.
+License: GPL-3.0-only; see LICENSE. Modified/new source identifies its license using SPDX headers.
+
+The three generated H.264 videos and locally drawn launcher artwork are original test assets created for this project. To the extent copyright applies, the project contributors dedicate them under CC0-1.0: https://creativecommons.org/publicdomain/zero/1.0/ . They contain no downloaded footage or audio. The reproduction commands and asset hashes are in reports/samples.json. The FFmpeg program used to generate/inspect them is a host development tool and is not shipped in the APK.
+
+Gradle Wrapper scripts and JAR originate from https://github.com/gradle/gradle/tree/v8.9.0 (Apache-2.0); their original script notices are retained. See third-party-licenses/gradle-Apache-2.0.txt.
+JUnit 4.13.2 (EPL-1.0), Hamcrest 1.3 (BSD) and Android Gradle Plugin/SDK build tools are host build/test dependencies, not APK runtime dependencies.
+
+## Inspected projects — not incorporated in this detection APK
+
+| Project | Inspected commit | Declared license | Intended reference |
+|---|---|---|---|
+| jqssun/android-airplay-server | a46cca0a6a1274e9e33c0e750f0f1c1eb1d881ea | GPL-3.0 | Android JNI/build/rendering |
+| prat3ik/iMirror | 9b52ce6d8bedb80ee557a5114d3cdbee4ab84f00 | GPL-3.0 | Pairing/discovery/decoder behavior |
+| FDH2/UxPlay | 517cbb1240d9b9f69330c55b957cdd52b4175b2a | GPL-3.0 | C protocol core |
+
+The upstream GPL texts, iMirror NOTICE and UxPlay playfair license are retained in third-party-licenses. No code or assets have been extracted from the commercial AirScreen reference APK. Its ZIP metadata/manifest were inspected only to record SDK/ABI evidence.
+
+## Candidate transitive components — audit only
+
+| Component | Source/version examined | License text retained |
+|---|---|---|
+| UxPlay submodule in android-airplay-server | df67c212a433cf6dda3676dd40c097900d24e645 | UxPlay GPLv3; verify that commit again when porting |
+| libplist | f41b1ea67045e0c09339974d83e389972d84f166 | LGPLv2.1; per-file/version terms must accompany any later incorporation |
+| openssl-cmake | 4edd36a8dab5f85a8f92650b5bdf6e0cab13aab8 | MIT |
+| OpenSSL | 3.4.4 (declared by Android reference CMake) | Apache-2.0 |
+| FFmpeg | 38b88335f99e76ed89ff3c93f877fdefce736c13 | LGPLv2.1 baseline; optional GPL/nonfree build switches alter distribution terms |
+| llhttp | bundled in inspected UxPlay | MIT |
+| playfair | bundled in inspected UxPlay | GPLv3 license file |
+| Apple ALAC | iMirror bundled sources | Apache-2.0 headers; inspect again if included later |
+
+The iMirror upstream NOTICE contains additional provenance details and uncertainty about the origin of its playfair files. This record preserves that statement; it does not establish permission beyond the inspected licenses or resolve the upstream's uncertainty. Stage one incorporates none of those protocol components.
+
+AirPlay and Apple product names belong to their respective owners. This independent project is not an Apple or Tencent product.

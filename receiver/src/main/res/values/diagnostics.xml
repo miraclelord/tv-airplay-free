@@ -1,0 +1,12 @@
+<resources>
+    <string name="action_diagnostics">Diagnostics / 诊断与声音自检</string>
+    <string name="diagnostics_refresh">刷新诊断信息</string>
+    <string name="diagnostics_export">导出日志（可选择 U 盘）</string>
+    <string name="diagnostics_audio_test">播放 AAC / ALAC 声音自检</string>
+    <string name="diagnostics_disconnect_first">请先在 Mac 停止镜像，再进行本地声音自检。</string>
+    <string name="diagnostics_testing">正在播放两段测试音。请调高电视音量；返回键可以取消。自检不代表 Mac 连接已通过。</string>
+    <string name="diagnostics_license">开源许可与第三方署名</string>
+    <string name="diagnostics_back">返回接收器</string>
+    <string name="diagnostics_export_ok">日志已保存到：%1$s</string>
+    <string name="diagnostics_export_failed">日志保存失败：%1$s</string>
+</resources>

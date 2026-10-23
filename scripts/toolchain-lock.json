@@ -1,0 +1,92 @@
+[
+  {
+    "name": "android-studio-2026.2.1.8",
+    "url": "https://edgedl.me.gvt1.com/android/studio/ide-zips/2026.2.1.8/android-studio-rabbit1-windows.zip",
+    "sha256": "6e83e7ce3e0a76c4e8e78d98eb5ef538cbc9fb386c745bda425fc0bacb9de6d4",
+    "upstreamChecksum": "6e83e7ce3e0a76c4e8e78d98eb5ef538cbc9fb386c745bda425fc0bacb9de6d4",
+    "upstreamChecksumAlgorithm": "sha256",
+    "installPath": "android-studio",
+    "stripComponents": 1
+  },
+  {
+    "name": "build-tools-35",
+    "url": "https://dl.google.com/android/repository/build-tools_r35_windows.zip",
+    "sha256": "5753c679a1b90bcf6fbc9945a2ce39dfb9e74f1df0831a1e1866ae5b594326f0",
+    "upstreamChecksum": "af059bb67cf7786f45ee0db85e2d24985df1b4b6",
+    "upstreamChecksumAlgorithm": "sha1",
+    "installPath": "sdk/build-tools/35.0.0",
+    "stripComponents": 1
+  },
+  {
+    "name": "cmake-3.22.1",
+    "url": "https://dl.google.com/android/repository/cmake-3.22.1-windows.zip",
+    "sha256": "c9a9d568452a20cf27d703cb21ef9529dd67bda6be048c4d4b884acb3ac3a2b8",
+    "upstreamChecksum": "292778f32a7d5183e1c49c7897b870653f2d2c1b",
+    "upstreamChecksumAlgorithm": "sha1",
+    "installPath": "sdk/cmake/3.22.1",
+    "stripComponents": 0
+  },
+  {
+    "name": "commandline-tools-19.0",
+    "url": "https://dl.google.com/android/repository/commandlinetools-win-13114758_latest.zip",
+    "sha256": "98b565cb657b012dae6794cefc0f66ae1efb4690c699b78a614b4a6a3505b003",
+    "upstreamChecksum": "54a582f3bf73e04253602f2d1c80bd5868aac115",
+    "upstreamChecksumAlgorithm": "sha1",
+    "installPath": "sdk/cmdline-tools/19.0",
+    "stripComponents": 1
+  },
+  {
+    "name": "gradle-8.9",
+    "url": "https://services.gradle.org/distributions/gradle-8.9-bin.zip",
+    "sha256": "d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab",
+    "upstreamChecksum": "d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab",
+    "upstreamChecksumAlgorithm": "sha256",
+    "installPath": "gradle-8.9",
+    "stripComponents": 1
+  },
+  {
+    "name": "jdk-17",
+    "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.20.1%2B1/OpenJDK17U-jdk_x64_windows_hotspot_17.0.20.1_1.zip",
+    "sha256": "e53a79c3c3d86865bd7e787903884331068e71321714ffd44f145785affc7cb0",
+    "upstreamChecksum": "e53a79c3c3d86865bd7e787903884331068e71321714ffd44f145785affc7cb0",
+    "upstreamChecksumAlgorithm": "sha256",
+    "installPath": "jdk-17",
+    "stripComponents": 1
+  },
+  {
+    "name": "ndk-r23c",
+    "url": "https://dl.google.com/android/repository/android-ndk-r23c-windows.zip",
+    "sha256": "48a0a7b38fb1c69cae6d17b70e03aab8d6138e65a30f8d3faebeb0dc09bf6940",
+    "upstreamChecksum": "f2c5def76a9de371f27d028864fe301ab4fe0cf8",
+    "upstreamChecksumAlgorithm": "sha1",
+    "installPath": "sdk/ndk/23.2.8568313",
+    "stripComponents": 1
+  },
+  {
+    "name": "platform-19",
+    "url": "https://dl.google.com/android/repository/android-19_r04.zip",
+    "sha256": "5efc3a3a682c1d49128daddb6716c433edf16e63349f32959b6207524ac04039",
+    "upstreamChecksum": "2ff20d89e68f2f5390981342e009db5a2d456aaa",
+    "upstreamChecksumAlgorithm": "sha1",
+    "installPath": "sdk/platforms/android-19",
+    "stripComponents": 1
+  },
+  {
+    "name": "platform-35",
+    "url": "https://dl.google.com/android/repository/platform-35_r02.zip",
+    "sha256": "0988cacad01b38a18a47bac14a0695f246bc76c1b06c0eeb8eb0dc825ab0c8e0",
+    "upstreamChecksum": "0bb560a90a7a2cbd0dd8348224d518b638fe7949",
+    "upstreamChecksumAlgorithm": "sha1",
+    "installPath": "sdk/platforms/android-35",
+    "stripComponents": 1
+  },
+  {
+    "name": "platform-tools",
+    "url": "https://dl.google.com/android/repository/platform-tools_r37.0.1-win.zip",
+    "sha256": "45f4d63113e895ebde0c90f194099a4676b6ac653bd28d54314a9e022bbc1a99",
+    "upstreamChecksum": "e03e78b1d80b396f1c3358e31251cb31740e1110",
+    "upstreamChecksumAlgorithm": "sha1",
+    "installPath": "sdk/platform-tools",
+    "stripComponents": 1
+  }
+]
