@@ -30,6 +30,12 @@ UI 截图见[首页](images/home.png)和[面板](images/controls.png)，均由�
 
 本轮只调整文档、Git 分发规则及脚本的新克隆适配，没有修改接收器媒体运行代码。完整本地日志在 `artifacts/public-source-check/`，不上传到公共 Git。
 
+## 镜像断线与重连回归（2026-12-04）
+
+- 主机 TCP 回归覆盖控制连接静默超时、定期 `/feedback` 保持会话、单条流的 TEARDOWN 以及整场结束后第一次重连。测试使用模拟发送端和真实 TCP socket。
+- `python scripts/verify-receiver.py --require-ui-evidence` 退出 0。Gradle 106 项任务中 63 项执行、43 项 UP-TO-DATE。接收器 274 项主机测试全部通过，Lint 0 错误、53 条警告。最终 APK 通过 Manifest、ARMv7 ELF/JNI 和 v1/v2 签名检查。
+- API 29 x86_64 专用模拟器的 1080p、1.3 倍字体、720p 三组原生 UI 测试通过。真机 Mac 离开 Wi-Fi 后的画面退出、首次重连与音画仍待验收。
+
 ## 未验证及限制
 
 - 0.3.0 尚未在目标盒子上完成 Mac 音视频连续性、听感、同步、性能及物理遥控器复测。

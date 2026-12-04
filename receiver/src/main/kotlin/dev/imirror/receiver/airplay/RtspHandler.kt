@@ -13,6 +13,7 @@ import kotlinx.coroutines.launch
 import java.io.OutputStream
 import java.net.ServerSocket
 import java.net.Socket
+import java.net.SocketTimeoutException
 
 /**
  * RtspHandler — Manages the RTSP session with the AirPlay sender (macOS).
@@ -77,7 +78,8 @@ open class RtspHandler(
     private val onShowPin: (pin: String?) -> Unit = {},
     private val receiverName: String? = null,
     private val onServerReady: () -> Unit = {},
-    private val onServerError: (Throwable) -> Unit = {}
+    private val onServerError: (Throwable) -> Unit = {},
+    private val mirrorIdleTimeoutMs: Int = 15_000
 ) {
 
     @Volatile private var nextDisplaySize = displayWidth to displayHeight
@@ -121,6 +123,7 @@ open class RtspHandler(
     /** True once an AirPlay 2 mirroring SETUP has run on this connection (no ANNOUNCE/SDP). */
     @Volatile
     private var isMirrorSession = false
+    private var closeAfterTeardown = false
 
     /** Mirror stream types currently active (96 = audio, 110 = video). Drives TEARDOWN routing.
      *  `protected` so tests can seed it without driving the full FairPlay SETUP handshake. */
@@ -198,13 +201,6 @@ open class RtspHandler(
                 val clientSocket = serverSocket!!.accept()
                 Logger.i("New client connected: ${clientSocket.inetAddress.hostAddress}")
 
-                if (activeClient != null && !activeClient!!.isClosed) {
-                    Logger.w("Rejecting second client — already streaming")
-                    sendServiceUnavailable(clientSocket)
-                    clientSocket.close()
-                    continue
-                }
-
                 activeClient = clientSocket
                 handleClient(clientSocket)
             }
@@ -219,24 +215,24 @@ open class RtspHandler(
     }
 
     private fun handleClient(socket: Socket) {
-        val inputStream = socket.getInputStream()
-        val outputStream = socket.getOutputStream()
-
-        // Fresh pairing + FairPlay state for each control connection.
-        pairingSession = PairingSession(PairingKeys.get(context))
-        fairPlay = FairPlay()
-        // NOTE: legacyPin and pinPaired are deliberately NOT reset here. macOS runs the PIN handshake
-        // across SEPARATE TCP connections (/pair-pin-start on one, /pair-setup-pin on the next), so the
-        // PIN/verifier and the "paired" flag must survive a reconnect. They live for the receiver's
-        // lifetime — replaced by the next /pair-pin-start, set on a successful pairing.
-        currentRemoteAddress = socket.inetAddress
-
         try {
+            if (!running) return
+            val inputStream = socket.getInputStream()
+            val outputStream = socket.getOutputStream()
+
+            // Legacy PIN pairing spans separate TCP connections, so its state survives reconnects.
+            pairingSession = PairingSession(PairingKeys.get(context))
+            fairPlay = FairPlay()
+            currentRemoteAddress = socket.inetAddress
+
             while (running && !socket.isClosed) {
                 val request = requestReader.read(inputStream) ?: break
                 currentCSeq = request.headers["CSeq"]?.toIntOrNull() ?: 0
                 val response = routeRequest(request)
                 sendResponse(outputStream, response)
+                if (closeAfterTeardown) return
+                // macOS sends /feedback even while displaying a static desktop.
+                if (isMirrorSession && socket.soTimeout == 0) socket.soTimeout = mirrorIdleTimeoutMs
 
                 // After RECORD on a legacy SDP session: a session WITH video switches to interleaved
                 // RTP (video arrives $-framed over this TCP socket). An audio-only session (e.g. Apple
@@ -262,16 +258,20 @@ open class RtspHandler(
                     }
                 )
             }
+        } catch (_: SocketTimeoutException) {
+            if (running) Logger.i("Mirror control connection timed out after ${mirrorIdleTimeoutMs}ms without traffic")
         } catch (e: Exception) {
             if (running) Logger.e("Error handling RTSP client", e)
         } finally {
             Logger.i("Client disconnected")
-            socket.close()
+            runCatching { socket.close() }
             activeClient = null
             currentSession = null
             pairingSession = null
             fairPlay = null
+            currentRemoteAddress = null
             isMirrorSession = false
+            closeAfterTeardown = false
             activeStreamTypes.clear()
             setupCount = 0
             onStreamingStopped()
@@ -852,6 +852,10 @@ open class RtspHandler(
             Logger.i("TEARDOWN (session, body=${request.bodyBytes.size}B) — streaming stopping")
         }
         activeStreamTypes.clear()
+        if (isMirrorSession) {
+            closeAfterTeardown = true
+            return RtspResponse(200, "OK", headers = mapOf("Connection" to "close"), protocol = request.responseProtocol())
+        }
         onStreamingStopped()
         return RtspResponse(statusCode = 200, statusMessage = "OK", protocol = request.responseProtocol())
     }
@@ -997,16 +1001,6 @@ open class RtspHandler(
             outputStream.write(wire)
         }
         outputStream.flush()
-    }
-
-    private fun sendServiceUnavailable(socket: Socket) {
-        try {
-            val response = "RTSP/1.0 503 Service Unavailable\r\nCSeq: 0\r\n\r\n"
-            socket.outputStream.write(response.toByteArray())
-            socket.outputStream.flush()
-        } catch (e: Exception) {
-            Logger.e("Error sending 503 response", e)
-        }
     }
 
     companion object {

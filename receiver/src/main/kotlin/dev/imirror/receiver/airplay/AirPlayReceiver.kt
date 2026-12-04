@@ -14,7 +14,6 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import java.net.DatagramPacket
 import java.net.DatagramSocket
 import java.net.ServerSocket
@@ -120,8 +119,9 @@ class AirPlayReceiver(
     // Reverse remote control (TV → sender). Created lazily once a sender advertises DACP-ID.
     private val dacpClient = DacpClient(context)
     @Volatile private var ntpClient: AirPlayNtpClient? = null
-    @Volatile private var eventSocket: ServerSocket? = null
-    @Volatile private var eventClientSocket: java.net.Socket? = null
+    private val eventLock = Any()
+    private var eventSocket: ServerSocket? = null
+    private var eventClientSocket: Socket? = null
     @Volatile private var mirrorAesKey: ByteArray? = null
     @Volatile private var mirrorEcdhSecret: ByteArray? = null
     @Volatile private var mirrorAesIv: ByteArray? = null
@@ -289,23 +289,12 @@ class AirPlayReceiver(
     }
 
     /**
-     * Called when streaming ends (TEARDOWN received or socket closed).
-     *
-     * Releases media components and re-advertises so the device reappears
-     * in sender pickers immediately.
+     * Releases media when the session ends. Discovery stays registered across sessions.
      */
     private fun onStreamingStopped() {
         Logger.i("Streaming stopped — releasing media components")
         releaseMediaComponents()
         emitState(ProtocolState.ADVERTISING)
-
-        scope.launch {
-            try {
-                mdnsService?.restart(displayName.ifBlank { null })
-            } catch (e: Exception) {
-                Logger.e("Failed to restart mDNS after streaming", e)
-            }
-        }
     }
 
     // ─── Private: media pipeline ──────────────────────────────────────────────
@@ -420,26 +409,34 @@ class AirPlayReceiver(
         mirrorAesKey = aesKey
         mirrorEcdhSecret = ecdhSecret
         mirrorAesIv = aesIv
-        val event = ServerSocket(0)
-        eventSocket = event
+        val event = synchronized(eventLock) {
+            closeEventChannel()
+            ServerSocket(0).also { eventSocket = it }
+        }
         // Accept + drain the event connection. We don't act on events yet, but macOS expects
         // the advertised event port to be connectable, so keep it open and readable.
         scope.launch(Dispatchers.IO) {
             try {
                 event.accept().use { s ->
-                    eventClientSocket = s
+                    synchronized(eventLock) {
+                        if (eventSocket !== event) return@launch
+                        eventClientSocket = s
+                    }
                     Logger.i("Event channel: macOS connected from ${s.inetAddress.hostAddress}")
                     val buf = ByteArray(4096)
                     val input = s.getInputStream()
                     while (isActive && input.read(buf) != -1) { /* drain */ }
                 }
-            } catch (e: Exception) {
-                if (eventSocket != null) Logger.d("Event channel closed")
+            } catch (e: java.io.IOException) {
+                Logger.d("Event channel closed")
             } finally {
-                eventClientSocket = null
+                synchronized(eventLock) {
+                    if (eventSocket === event) eventClientSocket = null
+                }
             }
         }
         // AirPlay 2 NTP is receiver-initiated: poll the sender's timing port so macOS proceeds.
+        ntpClient?.stop()
         val ntp = AirPlayNtpClient(remoteAddress, senderTimingPort).also { ntpClient = it; it.start(scope) }
         onSenderNameChanged("AirPlay")
         emitState(ProtocolState.CONNECTED)
@@ -553,6 +550,7 @@ class AirPlayReceiver(
     }
 
     /** Clears the video NAL callback, closes the audio socket, and releases media components. */
+    @Synchronized
     private fun releaseMediaComponents() {
         rtspHandler?.onVideoNalUnit = null
         try { audioSocket?.close() } catch (e: Exception) { /* non-fatal */ }
@@ -567,10 +565,7 @@ class AirPlayReceiver(
         urlVideoPlayer = null
         ntpClient?.stop()
         ntpClient = null
-        try { eventClientSocket?.close() } catch (e: Exception) { /* non-fatal */ }
-        eventClientSocket = null
-        try { eventSocket?.close() } catch (e: Exception) { /* non-fatal */ }
-        eventSocket = null
+        synchronized(eventLock) { closeEventChannel() }
         // Clear the FairPlay/ECDH keys on FULL teardown only. This method runs on a genuine session
         // end (last-stream / session TEARDOWN, or control-connection close) — NOT on a per-stream
         // teardown, which goes through stopMirrorAudio/stopMirrorVideo and leaves the keys intact so
@@ -592,6 +587,13 @@ class AirPlayReceiver(
         emitNowPlaying()
     }
 
+    private fun closeEventChannel() {
+        runCatching { eventClientSocket?.close() }
+        runCatching { eventSocket?.close() }
+        eventClientSocket = null
+        eventSocket = null
+    }
+
     /** Pushes the current now-playing state out: a [NowPlayingInfo] when audio plays without video, else null. */
     private fun emitNowPlaying() {
         val show = audioPlaying && !videoPlaying
@@ -609,10 +611,8 @@ class AirPlayReceiver(
 
     /** Dispatches [state] on the Main thread (Android UI rule). */
     private fun emitState(state: ProtocolState) {
-        scope.launch {
-            withContext(Dispatchers.Main) {
-                onStateChanged(state)
-            }
+        scope.launch(Dispatchers.Main) {
+            onStateChanged(state)
         }
     }
 

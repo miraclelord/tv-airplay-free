@@ -124,6 +124,8 @@ class MirrorStreamServer(
             }
         } finally {
             running = false
+            runCatching { client?.close() }
+            runCatching { serverSocket.close() }
             Logger.i("Mirror data connection ended")
         }
     }

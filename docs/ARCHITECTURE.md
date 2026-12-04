@@ -34,6 +34,8 @@ flowchart LR
 
 `MirrorService` 管理接收生命周期和串行命令，`AirPlayReceiver` 组合发现、RTSP、音视频服务器。监听 socket 绑定成功后才发布服务，UI 显示实际注册名。`RtspHandler` 处理能力查询、连接和会话；未实现能力不能只靠声明位开启。type 103 缓冲音频当前明确拒绝。
 
+镜像 SETUP 后，RTSP 控制连接连续 15 秒没有收到数据时结束会话。正常连接时 Mac 会定期发送 `/feedback`，静止画面也可保持连接。整场镜像的 TEARDOWN 回复后关闭旧控制连接，单条流的 TEARDOWN 保留其余流。会话清理释放媒体与相关 socket，mDNS 持续发布。
+
 相关源文件位于 `receiver/src/main/kotlin/dev/imirror/receiver/`。发布 applicationId 为 `org.tvairplayfree.receiver`，源码 namespace 保留 `dev.imirror.receiver`；JNI 中存在对应导出名，修改包名必须同步验证原生符号。
 
 ## 视频
