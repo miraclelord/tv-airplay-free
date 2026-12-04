@@ -253,6 +253,7 @@ class MainActivity : AppCompatActivity() {
         setNavSelected(navItemHome, navItem == navItemHome)
         setNavSelected(navItemSettings, navItem == navItemSettings)
         selectedNavIndex = if (navItem == navItemHome) 0 else 1
+        navItem.requestFocus()
 
         // Replace fragment
         supportFragmentManager.beginTransaction()

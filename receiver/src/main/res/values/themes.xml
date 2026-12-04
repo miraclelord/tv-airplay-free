@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!--
-        Base theme — dark TV theme based on Google TV Streamer design language.
-        - True black background for OLED-friendly displays
-        - Accent blue for focus and active states
+        Cinema Minimal — dark TV theme for living-room AirPlay reception.
+        - Deep charcoal background for seamless bezel blending
+        - Crisp white focus ring + ice-blue accents
         - Leanback parent for D-pad / TV launcher compatibility
     -->
     <style name="Theme.IMirror" parent="@style/Theme.AppCompat.Leanback">
@@ -18,6 +18,14 @@
         <item name="android:textColorSecondary">@color/text_secondary</item>
         <item name="android:statusBarColor">@color/background_dark</item>
         <item name="android:navigationBarColor">@color/background_dark</item>
+        <item name="android:alertDialogTheme">@style/Theme.IMirror.Dialog</item>
+    </style>
+
+    <style name="Theme.IMirror.Dialog" parent="Theme.AppCompat.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/room_sheet</item>
+        <item name="colorAccent">@color/accent_blue</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
     </style>
 
     <!-- Fullscreen theme: hides status bar for StreamingScreen -->

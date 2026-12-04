@@ -21,6 +21,7 @@ This receiver is a GPLv3 derivative. Original Apple ALAC/PhairPlay/other third-p
 - Added real API29 x86_64 UI instrumentation, screenshots and source-fingerprint evidence for 1080p, large text and 720p. This is not a target ARMv7/Mac playback test.
 - Serialized service commands, reset stream counters after session teardown, kept the screen awake while displaying media.
 - Modified RTSP header handling/blank-line parsing and provider-independent RSA test key extraction.
+- Ends silent mirror sessions after 15 seconds without control traffic, closes the control socket after full mirror TEARDOWN, and keeps mDNS registered between sessions.
 - Updated inherited stale tests for serialized mDNS callbacks and the new default name; added framing, parameter, PCM, avcC and real host TCP regression tests.
 
 Full file-level classification and hashes: reports/receiver/source-provenance.json. Decoder core source under src/main/cpp/alac remains unchanged; the JNI bridge is modified.
@@ -59,6 +60,8 @@ Full file-level classification and hashes: reports/receiver/source-provenance.js
 - `receiver/src/main/kotlin/dev/imirror/receiver/settings/AppSettings.kt` — modified
 - `receiver/src/main/kotlin/dev/imirror/receiver/settings/SettingsRepository.kt` — modified
 - `receiver/src/main/kotlin/dev/imirror/receiver/ui/HomeFragment.kt` — modified
+- `receiver/src/main/kotlin/dev/imirror/receiver/ui/NowPlayingScreen.kt` — modified
+- `receiver/src/main/kotlin/dev/imirror/receiver/ui/PinScreen.kt` — modified
 - `receiver/src/main/kotlin/dev/imirror/receiver/ui/PresentationDialogs.kt` — added
 - `receiver/src/main/kotlin/dev/imirror/receiver/ui/SettingsFragment.kt` — modified
 - `receiver/src/main/kotlin/dev/imirror/receiver/ui/StreamControls.kt` — added
@@ -66,17 +69,32 @@ Full file-level classification and hashes: reports/receiver/source-provenance.js
 - `receiver/src/main/kotlin/dev/imirror/receiver/ui/VideoViewport.kt` — added
 - `receiver/src/main/kotlin/dev/imirror/receiver/util/LocalDiagnostics.kt` — added
 - `receiver/src/main/res/drawable/btn_control_selector.xml` — modified
+- `receiver/src/main/res/drawable/btn_destructive_selector.xml` — added
+- `receiver/src/main/res/drawable/category_item_selector.xml` — added
+- `receiver/src/main/res/drawable/cinema_icon_badge.xml` — added
 - `receiver/src/main/res/drawable/focus_ring_selector.xml` — modified
 - `receiver/src/main/res/drawable/ic_airplay.xml` — modified
+- `receiver/src/main/res/drawable/ic_chevron_right.xml` — modified
+- `receiver/src/main/res/drawable/ic_launcher_background.xml` — added
+- `receiver/src/main/res/drawable/ic_launcher_foreground.xml` — added
+- `receiver/src/main/res/drawable/ic_notification.xml` — modified
 - `receiver/src/main/res/drawable/nav_item_selector.xml` — modified
 - `receiver/src/main/res/drawable/room_background.xml` — added
 - `receiver/src/main/res/drawable/room_badge.xml` — added
 - `receiver/src/main/res/drawable/room_card.xml` — added
 - `receiver/src/main/res/drawable/room_hero.xml` — added
+- `receiver/src/main/res/drawable/room_pill_container.xml` — added
 - `receiver/src/main/res/drawable/room_sheet.xml` — added
 - `receiver/src/main/res/drawable-nodpi/tv_airplay_banner.png` — added
 - `receiver/src/main/res/layout/activity_main.xml` — modified
 - `receiver/src/main/res/layout/fragment_home.xml` — modified
+- `receiver/src/main/res/layout/fragment_settings.xml` — modified
+- `receiver/src/main/res/layout/settings_section_header.xml` — modified
+- `receiver/src/main/res/layout/settings_toggle_row.xml` — modified
+- `receiver/src/main/res/mipmap-anydpi-v26/ic_launcher.xml` — added
+- `receiver/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml` — added
+- `receiver/src/main/res/mipmap-*/ic_launcher.png` — modified
+- `receiver/src/main/res/mipmap-*/ic_launcher_round.png` — added
 - `receiver/src/main/res/values/colors.xml` — modified
 - `receiver/src/main/res/values/diagnostics.xml` — added
 - `receiver/src/main/res/values/room_strings.xml` — added

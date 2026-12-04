@@ -35,6 +35,11 @@ class SettingsFragment : Fragment() {
     private lateinit var headerDeveloper: TextView
     private lateinit var headerAbout: TextView
 
+    // Master-detail categories and groups
+    private lateinit var categories: List<TextView>
+    private lateinit var groups: List<View>
+    private lateinit var firstRowInGroup: List<View>
+
     // Settings rows
     private lateinit var rowDisplayName: LinearLayout
     private lateinit var textDisplayNameValue: TextView
@@ -54,6 +59,7 @@ class SettingsFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         settingsRepository = SettingsRepository(requireContext())
         bindViews(view)
+        setupMasterDetail()
         setSectionTitles()
         setRowLabels()
         loadAndPopulate()
@@ -72,6 +78,21 @@ class SettingsFragment : Fragment() {
         headerDeveloper = view.findViewById(R.id.header_developer)
         headerAbout     = view.findViewById(R.id.header_about)
 
+        categories = listOf(
+            view.findViewById(R.id.cat_display),
+            view.findViewById(R.id.cat_audio),
+            view.findViewById(R.id.cat_security),
+            view.findViewById(R.id.cat_service),
+            view.findViewById(R.id.cat_about)
+        )
+        groups = listOf(
+            view.findViewById(R.id.group_display),
+            view.findViewById(R.id.group_audio),
+            view.findViewById(R.id.group_security),
+            view.findViewById(R.id.group_service),
+            view.findViewById(R.id.group_about)
+        )
+
         rowDisplayName      = view.findViewById(R.id.row_display_name)
         textDisplayNameValue = view.findViewById(R.id.text_display_name_value)
         rowAirPlay          = view.findViewById(R.id.row_airplay)
@@ -82,6 +103,41 @@ class SettingsFragment : Fragment() {
         rowForceHighRes     = view.findViewById(R.id.row_force_high_res)
         textVersionValue    = view.findViewById(R.id.text_version_value)
         rowReset            = view.findViewById(R.id.row_reset)
+
+        firstRowInGroup = listOf(rowDisplayName, rowAirPlay, rowPinAuth, rowStartOnBoot, rowDebugOverlay)
+    }
+
+    private fun setupMasterDetail() {
+        val groupRows = listOf(
+            listOf(rowDisplayName, rowForceHighRes),
+            listOf(rowAirPlay, rowMirrorAudio),
+            listOf(rowPinAuth),
+            listOf(rowStartOnBoot),
+            listOf(rowDebugOverlay, rowReset)
+        )
+        categories.forEachIndexed { index, cat ->
+            cat.nextFocusRightId = firstRowInGroup[index].id
+            groupRows[index].forEach { it.nextFocusLeftId = cat.id }
+            cat.setOnFocusChangeListener { _, hasFocus ->
+                if (hasFocus) selectCategory(index)
+            }
+            cat.setOnClickListener {
+                selectCategory(index)
+                firstRowInGroup[index].requestFocus()
+            }
+        }
+        selectCategory(0)
+    }
+
+    private fun selectCategory(activeIndex: Int) {
+        categories.forEachIndexed { index, cat ->
+            val selected = index == activeIndex
+            cat.isSelected = selected
+            cat.setTextColor(requireContext().getColor(if (selected) R.color.text_primary else R.color.text_secondary))
+        }
+        groups.forEachIndexed { index, group ->
+            group.visibility = if (index == activeIndex) View.VISIBLE else View.GONE
+        }
     }
 
     /** Sets all section header titles from string resources. */

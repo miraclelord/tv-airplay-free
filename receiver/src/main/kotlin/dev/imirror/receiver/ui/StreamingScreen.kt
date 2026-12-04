@@ -24,8 +24,13 @@ class StreamingScreen @JvmOverloads constructor(context: Context, attrs: Attribu
     private val handler = Handler(Looper.getMainLooper())
     private var touchGestures: GestureDetector? = null
     private val debugView = TextView(context).apply {
-        setTextColor(context.getColor(R.color.status_running)); setBackgroundColor(0xD90B131D.toInt())
-        textSize = 12f; typeface = Typeface.MONOSPACE; setPadding(dp(12), dp(8), dp(12), dp(8)); visibility = GONE
+        setTextColor(context.getColor(R.color.status_running))
+        setBackgroundResource(R.drawable.room_card)
+        background?.alpha = 224
+        textSize = 12f
+        typeface = Typeface.MONOSPACE
+        setPadding(dp(14), dp(10), dp(14), dp(10))
+        visibility = GONE
     }
     private val hint = Button(context, null, 0, R.style.RoomButton).apply {
         setText(R.string.controls_hint); visibility = GONE; setOnClickListener { onShowControls() }

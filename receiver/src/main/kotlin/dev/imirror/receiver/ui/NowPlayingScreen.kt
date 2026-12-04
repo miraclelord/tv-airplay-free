@@ -38,11 +38,13 @@ class NowPlayingScreen @JvmOverloads constructor(
     private val senderView: TextView
 
     init {
-        setBackgroundColor(color(R.color.background_dark))
+        setBackgroundResource(R.drawable.room_background)
 
         val column = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
+            setBackgroundResource(R.drawable.room_hero)
+            setPadding(dp(56), dp(40), dp(56), dp(36))
         }
 
         artwork = ImageView(context).apply {
@@ -51,29 +53,33 @@ class NowPlayingScreen @JvmOverloads constructor(
             // Rounded surface so the placeholder glyph (and any non-square art) sits on a card.
             background = GradientDrawable().apply {
                 setColor(color(R.color.background_surface))
-                cornerRadius = dp(16).toFloat()
+                setStroke(dp(1), color(R.color.divider))
+                cornerRadius = dp(18).toFloat()
             }
             clipToOutline = true
         }
 
         titleView = textView(TITLE_SP, R.color.text_primary, bold = true).apply {
-            setPadding(0, dp(28), 0, 0)
+            setPadding(0, dp(24), 0, 0)
         }
         artistView = textView(ARTIST_SP, R.color.text_secondary).apply {
-            setPadding(0, dp(8), 0, 0)
+            setPadding(0, dp(6), 0, 0)
         }
         albumView = textView(ALBUM_SP, R.color.text_tertiary).apply {
             setPadding(0, dp(4), 0, 0)
         }
         senderView = textView(SENDER_SP, R.color.protocol_airplay).apply {
-            setPadding(0, dp(36), 0, 0)
+            setBackgroundResource(R.drawable.room_badge)
+            setPadding(dp(16), dp(6), dp(16), dp(6))
         }
 
         column.addView(artwork)
         column.addView(titleView)
         column.addView(artistView)
         column.addView(albumView)
-        column.addView(senderView)
+        column.addView(senderView, LinearLayout.LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply {
+            topMargin = dp(24)
+        })
 
         addView(
             column,

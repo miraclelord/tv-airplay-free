@@ -2,6 +2,7 @@ package dev.imirror.receiver.ui
 
 import android.content.Context
 import android.graphics.Color
+import android.graphics.Typeface
 import android.util.AttributeSet
 import android.util.TypedValue
 import android.view.Gravity
@@ -23,36 +24,42 @@ class PinScreen @JvmOverloads constructor(
     private val pinView: TextView
 
     init {
-        setBackgroundColor(color(R.color.background_dark))
-        val column = LinearLayout(context).apply {
+        setBackgroundResource(R.drawable.room_background)
+        val card = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
+            setBackgroundResource(R.drawable.room_hero)
+            setPadding(dp(56), dp(44), dp(56), dp(44))
         }
         val label = TextView(context).apply {
             text = context.getString(R.string.pairing_pin_title)
             setTextColor(color(R.color.text_secondary))
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 22f)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f)
             gravity = Gravity.CENTER
         }
         pinView = TextView(context).apply {
             setTextColor(color(R.color.text_primary))
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 72f)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 68f)
             gravity = Gravity.CENTER
-            letterSpacing = 0.2f
-            setPadding(0, dp(16), 0, 0)
-            setTypeface(typeface, android.graphics.Typeface.BOLD)
+            letterSpacing = 0.25f
+            typeface = Typeface.MONOSPACE
+            setTypeface(typeface, Typeface.BOLD)
+            setBackgroundResource(R.drawable.room_card)
+            setPadding(dp(36), dp(16), dp(36), dp(16))
         }
         val hint = TextView(context).apply {
             text = context.getString(R.string.pairing_pin_hint)
             setTextColor(color(R.color.text_tertiary))
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
             gravity = Gravity.CENTER
             setPadding(0, dp(24), 0, 0)
         }
-        column.addView(label)
-        column.addView(pinView)
-        column.addView(hint)
-        addView(column, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply {
+        card.addView(label)
+        card.addView(pinView, LinearLayout.LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply {
+            topMargin = dp(20)
+        })
+        card.addView(hint)
+        addView(card, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply {
             gravity = Gravity.CENTER
         })
     }

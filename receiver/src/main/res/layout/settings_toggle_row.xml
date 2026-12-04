@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Reusable toggle row for boolean settings (Switch + label + subtitle) -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="72dp"
+    android:layout_height="wrap_content"
+    android:minHeight="68dp"
+    android:layout_marginBottom="10dp"
     android:orientation="horizontal"
     android:gravity="center_vertical"
-    android:paddingHorizontal="16dp"
+    android:paddingHorizontal="18dp"
+    android:paddingVertical="12dp"
     android:background="@drawable/focus_ring_selector"
     android:focusable="true">
 
@@ -14,6 +16,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
+        android:layout_marginEnd="16dp"
         android:orientation="vertical">
 
         <TextView
@@ -21,12 +24,14 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textColor="@color/text_primary"
-            android:textSize="18sp" />
+            android:textSize="17sp"
+            android:fontFamily="sans-serif-medium" />
 
         <TextView
             android:id="@+id/text_setting_subtitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
             android:textColor="@color/text_secondary"
             android:textSize="13sp"
             android:visibility="gone" />

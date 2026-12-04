@@ -1,188 +1,284 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-    fragment_settings.xml — Settings screen layout.
-
-    Organized into sections matching the AppSettings data model:
-    1. Display — device name shown in pickers
-    2. Protocols — enable/disable AirPlay, Miracast, Cast
-    3. AirPlay — PIN authentication
-    4. Service — start on boot
-    5. Developer — debug overlay
-    6. About — version info, reset
--->
-<ScrollView
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background_dark"
-    android:fillViewport="true">
+    android:orientation="horizontal"
+    android:paddingHorizontal="32dp"
+    android:paddingTop="12dp"
+    android:paddingBottom="20dp">
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="32dp">
+    <!-- Left Master Category Rail -->
+    <ScrollView
+        android:layout_width="204dp"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
 
-        <!-- Page title -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/nav_settings"
-            android:textColor="@color/text_primary"
-            android:textSize="32sp"
-            android:fontFamily="sans-serif-light"
-            android:layout_marginBottom="32dp" />
-
-        <!-- ── Section: Display ────────────────────────────────── -->
-        <include layout="@layout/settings_section_header"
-            android:id="@+id/header_display" />
-
-        <!-- Display name row -->
         <LinearLayout
-            android:id="@+id/row_display_name"
             android:layout_width="match_parent"
-            android:layout_height="72dp"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:paddingHorizontal="16dp"
-            android:background="@drawable/focus_ring_selector"
-            android:focusable="true">
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingEnd="16dp">
 
+            <TextView
+                android:id="@+id/cat_display"
+                style="@style/CinemaCategoryItem"
+                android:text="@string/settings_cat_display"
+                android:nextFocusUp="@id/nav_item_settings"
+                android:nextFocusDown="@id/cat_audio" />
+
+            <TextView
+                android:id="@+id/cat_audio"
+                style="@style/CinemaCategoryItem"
+                android:text="@string/settings_cat_audio"
+                android:nextFocusUp="@id/cat_display"
+                android:nextFocusDown="@id/cat_security" />
+
+            <TextView
+                android:id="@+id/cat_security"
+                style="@style/CinemaCategoryItem"
+                android:text="@string/settings_cat_security"
+                android:nextFocusUp="@id/cat_audio"
+                android:nextFocusDown="@id/cat_service" />
+
+            <TextView
+                android:id="@+id/cat_service"
+                style="@style/CinemaCategoryItem"
+                android:text="@string/settings_cat_service"
+                android:nextFocusUp="@id/cat_security"
+                android:nextFocusDown="@id/cat_about" />
+
+            <TextView
+                android:id="@+id/cat_about"
+                style="@style/CinemaCategoryItem"
+                android:text="@string/settings_cat_about"
+                android:nextFocusUp="@id/cat_service" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Subtle Vertical Divider -->
+    <View
+        android:layout_width="1dp"
+        android:layout_height="match_parent"
+        android:background="#222B38" />
+
+    <!-- Right Detail Pane -->
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:paddingStart="24dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Group 0: Display & Quality -->
             <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/setting_display_name"
-                    android:textColor="@color/text_primary"
-                    android:textSize="18sp" />
-
-                <TextView
-                    android:id="@+id/text_display_name_value"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="14sp" />
-            </LinearLayout>
-
-            <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:src="@drawable/ic_chevron_right"
-                android:importantForAccessibility="no" />
-        </LinearLayout>
-
-        <!-- Force higher mirroring resolution (1440p) -->
-        <include layout="@layout/settings_toggle_row"
-            android:id="@+id/row_force_high_res" />
-
-        <!-- ── Section: Protocols ─────────────────────────────── -->
-        <include layout="@layout/settings_section_header"
-            android:id="@+id/header_protocols"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp" />
-
-        <include layout="@layout/settings_toggle_row"
-            android:id="@+id/row_airplay"
-            android:layout_width="match_parent"
-            android:layout_height="72dp" />
-
-        <!-- ── Section: AirPlay ───────────────────────────────── -->
-        <include layout="@layout/settings_section_header"
-            android:id="@+id/header_airplay"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp" />
-
-        <include layout="@layout/settings_toggle_row"
-            android:id="@+id/row_mirror_audio"
-            android:layout_width="match_parent"
-            android:layout_height="72dp" />
-
-        <include layout="@layout/settings_toggle_row"
-            android:id="@+id/row_pin_auth"
-            android:layout_width="match_parent"
-            android:layout_height="72dp" />
-
-        <!-- ── Section: Service ───────────────────────────────── -->
-        <include layout="@layout/settings_section_header"
-            android:id="@+id/header_service"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp" />
-
-        <include layout="@layout/settings_toggle_row"
-            android:id="@+id/row_start_on_boot"
-            android:layout_width="match_parent"
-            android:layout_height="72dp" />
-
-        <!-- ── Section: Developer ─────────────────────────────── -->
-        <include layout="@layout/settings_section_header"
-            android:id="@+id/header_developer"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp" />
-
-        <include layout="@layout/settings_toggle_row"
-            android:id="@+id/row_debug_overlay"
-            android:layout_width="match_parent"
-            android:layout_height="72dp" />
-
-        <!-- ── Section: About ─────────────────────────────────── -->
-        <include layout="@layout/settings_section_header"
-            android:id="@+id/header_about"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp" />
-
-        <LinearLayout
-            android:id="@+id/row_version"
-            android:layout_width="match_parent"
-            android:layout_height="72dp"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:paddingHorizontal="16dp"
-            android:background="@drawable/focus_ring_selector"
-            android:focusable="false">
-
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/setting_version"
-                android:textColor="@color/text_primary"
-                android:textSize="18sp" />
-
-            <TextView
-                android:id="@+id/text_version_value"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textColor="@color/text_secondary"
-                android:textSize="16sp" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/row_reset"
-            android:layout_width="match_parent"
-            android:layout_height="72dp"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:paddingHorizontal="16dp"
-            android:background="@drawable/focus_ring_selector"
-            android:focusable="true">
-
-            <TextView
+                android:id="@+id/group_display"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/setting_reset_defaults"
-                android:textColor="@color/status_stopped"
-                android:textSize="18sp" />
-        </LinearLayout>
+                android:orientation="vertical">
 
-    </LinearLayout>
-</ScrollView>
+                <include
+                    android:id="@+id/header_display"
+                    layout="@layout/settings_section_header" />
+
+                <LinearLayout
+                    android:id="@+id/row_display_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="68dp"
+                    android:layout_marginBottom="10dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingHorizontal="18dp"
+                    android:paddingVertical="12dp"
+                    android:background="@drawable/focus_ring_selector"
+                    android:focusable="true">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/setting_display_name"
+                            android:textColor="@color/text_primary"
+                            android:textSize="17sp"
+                            android:fontFamily="sans-serif-medium" />
+
+                        <TextView
+                            android:id="@+id/text_display_name_value"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_chevron_right"
+                        android:importantForAccessibility="no" />
+                </LinearLayout>
+
+                <include
+                    android:id="@+id/row_force_high_res"
+                    layout="@layout/settings_toggle_row" />
+            </LinearLayout>
+
+            <!-- Group 1: Reception & Audio -->
+            <LinearLayout
+                android:id="@+id/group_audio"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <include
+                    android:id="@+id/header_protocols"
+                    layout="@layout/settings_section_header" />
+
+                <include
+                    android:id="@+id/row_airplay"
+                    layout="@layout/settings_toggle_row" />
+
+                <include
+                    android:id="@+id/header_airplay"
+                    layout="@layout/settings_section_header"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp" />
+
+                <include
+                    android:id="@+id/row_mirror_audio"
+                    layout="@layout/settings_toggle_row" />
+            </LinearLayout>
+
+            <!-- Group 2: Security & Pairing -->
+            <LinearLayout
+                android:id="@+id/group_security"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:paddingHorizontal="4dp"
+                    android:text="@string/settings_cat_security"
+                    android:textColor="@color/accent_blue"
+                    android:textSize="13sp"
+                    android:letterSpacing="0.06"
+                    android:fontFamily="sans-serif-medium" />
+
+                <include
+                    android:id="@+id/row_pin_auth"
+                    layout="@layout/settings_toggle_row" />
+            </LinearLayout>
+
+            <!-- Group 3: Service & Boot -->
+            <LinearLayout
+                android:id="@+id/group_service"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <include
+                    android:id="@+id/header_service"
+                    layout="@layout/settings_section_header" />
+
+                <include
+                    android:id="@+id/row_start_on_boot"
+                    layout="@layout/settings_toggle_row" />
+            </LinearLayout>
+
+            <!-- Group 4: Diagnostics & About -->
+            <LinearLayout
+                android:id="@+id/group_about"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <include
+                    android:id="@+id/header_developer"
+                    layout="@layout/settings_section_header" />
+
+                <include
+                    android:id="@+id/row_debug_overlay"
+                    layout="@layout/settings_toggle_row" />
+
+                <include
+                    android:id="@+id/header_about"
+                    layout="@layout/settings_section_header"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp" />
+
+                <LinearLayout
+                    android:id="@+id/row_version"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="60dp"
+                    android:layout_marginBottom="10dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingHorizontal="18dp"
+                    android:paddingVertical="12dp"
+                    android:background="@drawable/focus_ring_selector"
+                    android:focusable="false">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/setting_version"
+                        android:textColor="@color/text_primary"
+                        android:textSize="17sp"
+                        android:fontFamily="sans-serif-medium" />
+
+                    <TextView
+                        android:id="@+id/text_version_value"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="15sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/row_reset"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="60dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingHorizontal="18dp"
+                    android:paddingVertical="12dp"
+                    android:background="@drawable/focus_ring_selector"
+                    android:focusable="true">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/setting_reset_defaults"
+                        android:textColor="@color/status_stopped"
+                        android:textSize="17sp"
+                        android:fontFamily="sans-serif-medium" />
+                </LinearLayout>
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

@@ -190,7 +190,10 @@ class HomeFragment : Fragment() {
             is ServiceState.Restarting -> Pair(R.string.service_state_restarting, R.color.status_transitioning)
             is ServiceState.Error      -> Pair(R.string.service_state_error,      R.color.status_stopped)
         }
-        btnStart.isEnabled = state is ServiceState.Stopped || state is ServiceState.Error
+        val showStart = state is ServiceState.Stopped || state is ServiceState.Error
+        btnStart.visibility = if (showStart) View.VISIBLE else View.GONE
+        btnStop.visibility = if (showStart) View.GONE else View.VISIBLE
+        btnStart.isEnabled = showStart
         btnStop.isEnabled = state is ServiceState.Running
         btnRestart.isEnabled = state !is ServiceState.Restarting
         listOf(btnStart, btnStop, btnRestart).forEach { it.alpha = if (it.isEnabled) 1f else 0.45f }
